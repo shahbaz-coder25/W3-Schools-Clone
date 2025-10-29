@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>W4 Schools - Learn Web Development</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+/* ===== Reset + Base ===== */
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;}
+body{
+  background:linear-gradient(135deg,#f0f9ff,#cbebff);
+  color:#222;
+  line-height:1.5;
+}
+
+/* ===== Header ===== */
+header{
+  position:sticky;top:0;z-index:999;background:#fff;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+.firstnav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 20px;
+}
+.a img{height:55px;cursor:pointer;}
+
+.firstmenu a{
+  text-decoration:none;color:#000;margin:0 10px;
+  font-weight:bold;position:relative;
+}
+.firstmenu a::after{
+  content:"";position:absolute;left:0;bottom:-5px;width:0;height:2px;
+  background:#04AA6D;transition:0.3s;
+}
+.firstmenu a:hover::after{width:100%;}
+.firstmenu input{
+  border-radius:15px;padding:6px 10px;border:1px solid #ccc;
+  margin-left:10px;
+}
+.icon a{
+  text-decoration:none;color:#000;margin:0 8px;font-weight:bold;
+  transition:0.3s;
+}
+.icon a:hover{color:#04AA6D;}
+.icon button{
+  background:#04AA6D;color:#fff;border:none;border-radius:8px;
+  padding:8px 14px;font-weight:bold;cursor:pointer;transition:0.3s;
+}
+.icon button:hover{background:#03965e;}
+
+/* ===== Secondary Navbar ===== */
+.secondnav{
+  background:#333;display:flex;overflow-x:auto;
+  white-space:nowrap;
+}
+.secondnav a{
+  color:#fff;text-decoration:none;padding:10px 15px;display:inline-block;
+  transition:0.3s;
+}
+.secondnav a:hover{background:#04AA6D;}
+#cs{background:#04AA6D;}
+
+/* ===== Layout ===== */
+.parent{
+  display:grid;
+  grid-template-columns:18% 60% 20%;
+  gap:15px;
+  padding:20px;
+}
+.sidebar{
+  background:#fff;border-radius:10px;padding:15px;
+  height:80vh;overflow-y:auto;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+.sidebar h2{color:#04AA6D;margin-bottom:10px;}
+.sidebar p{padding:6px 5px;border-radius:6px;cursor:pointer;transition:0.3s;}
+.sidebar p:hover{background:#f2f2f2;}
+#css{background:#04AA6D;color:#fff;}
+
+.Maincontent{
+  background:#fff;border-radius:10px;padding:20px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+  animation:fadeIn 0.7s ease;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+.Maincontent img{
+  width:100%;border-radius:10px;margin-bottom:20px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.cssintro{font-size:36px;font-weight:bold;color:#04AA6D;}
+.para1{font-size:24px;margin-top:15px;font-weight:bold;}
+
+ul{margin:10px 0 10px 25px;}
+ul li{margin:5px 0;}
+
+.button1,.button2{
+  background:#04AA6D;color:#fff;border:none;border-radius:8px;
+  padding:10px 25px;font-weight:bold;margin-top:10px;
+  cursor:pointer;transition:0.3s;
+}
+.button1:hover,.button2:hover{background:#03965e;}
+
+/* Demo content boxes */
+.l{
+  margin-top:25px;border:8px solid #f1f1f1;border-radius:10px;padding:20px;
+}
+.l2{
+  background:#04AA6D;color:#fff;padding:15px;border-radius:8px;
+  margin-bottom:20px;
+}
+.w{font-size:28px;font-weight:bold;}
+#use{font-size:16px;}
+
+.maindiv{display:flex;gap:15px;flex-wrap:wrap;}
+.div1,.div2,.div3{
+  flex:1;background:#f9f9f9;padding:15px;border-radius:8px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.05);
+}
+.div1 p{padding:8px;border-radius:6px;margin:5px 0;background:#eaeaea;}
+#style1{background:#04AA6D;color:#fff;}
+.style2:hover{background:#dcdcdc;}
+.div2 h2{color:#04AA6D;margin-bottom:10px;}
+.div3{background:linear-gradient(135deg,#04AA6D,#02915a);color:#fff;}
+.div3 h2{margin-bottom:10px;}
+
+.lorem{
+  background:#f2f2f2;margin-top:20px;padding:15px;border-radius:8px;
+}
+
+/* Ads Section */
+.add{
+  background:#fff;border-radius:10px;padding:10px;text-align:center;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+.add img{
+  width:100%;border-radius:10px;margin-bottom:10px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+.add p{font-weight:bold;margin-bottom:10px;}
+.add i{font-size:22px;color:#04AA6D;margin:4px;cursor:pointer;transition:0.3s;}
+.add i:hover{color:#03965e;transform:scale(1.2);}
+
+/* Highlight animation */
+@keyframes pulse {
+  0%{box-shadow:0 0 0 0 rgba(4,170,109,0.4);}
+  50%{box-shadow:0 0 20px 10px rgba(4,170,109,0.2);}
+  100%{box-shadow:0 0 0 0 rgba(4,170,109,0);}
+}
+.highlight{animation:pulse 1s ease;}
+
+/* ===== Responsive ===== */
+@media(max-width:900px){
+  .parent{grid-template-columns:1fr;}
+  .sidebar{height:auto;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="firstnav">
+    <div class="a">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSh7kXr8qPa3yaVZHKdLlC01JRGxdrU90gPKg&s" alt="W3 Schools logo" title="Home">
+    </div>
+    <div class="firstmenu">
+      <a href="#tutorials">Tutorials</a>
+      <a href="#references">References</a>
+      <a href="#exercises">Exercises</a>
+      <a href="#certificates">Certificates</a>
+      <input type="search" placeholder="Search..." id="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+    <div class="icon">
+      <a href="#"><i class="fa-solid fa-graduation-cap"></i> Teachers</a>
+      <a href="#"><i class="fa-solid fa-star"></i> Upgrade</a>
+      <a href="#"><i class="fa-solid fa-cart-shopping"></i> Certified</a>
+      <button><i class="fa-solid fa-user"></i> Sign in</button>
+    </div>
+  </nav>
+
+  <nav class="secondnav">
+    <a href="#html">HTML</a>
+    <a href="#css" id="cs">CSS</a>
+    <a href="#javascript">JavaScript</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#php">PHP</a>
+  </nav>
+</header>
+
+<div class="parent">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>CSS Tutorial</h2>
+    <p>Home</p>
+    <p id="css">CSS Introduction</p>
+    <p>CSS Syntax</p>
+    <p>CSS Selectors</p>
+    <p>CSS Colors</p>
+    <p>CSS Fonts</p>
+    <p>CSS Links</p>
+  </div>
+
+  <!-- Main Content -->
+  <div class="Maincontent" id="main">
+    <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80" alt="Web coding">
+    <h2 class="cssintro">CSS Introduction</h2>
+    <p class="para1">What is CSS?</p>
+    <p>CSS (Cascading Style Sheets) is used to style and layout web pages.</p>
+    <ul>
+      <li>CSS describes how HTML elements are displayed.</li>
+      <li>It saves time by controlling multiple pages with one file.</li>
+      <li>External stylesheets are reusable and efficient.</li>
+    </ul>
+    <button class="button1" onclick="highlight()">&#60; Previous</button>
+    <button class="button2" onclick="highlight()">Next &gt;</button>
+
+    <div class="l">
+      <div class="l2">
+        <span class="w">Welcome to W3 Schools</span><br>
+        <span id="use">Use the menu to explore tutorials</span>
+      </div>
+
+      <div class="maindiv">
+        <div class="div1">
+          <p id="style1">Stylesheet 1</p>
+          <p class="style2">Stylesheet 2</p>
+          <p class="style2">Stylesheet 3</p>
+        </div>
+        <div class="div2">
+          <h2>Same Page, Different Stylesheets</h2>
+          <p class="para">Different stylesheets can completely change how a page looks.</p>
+          <img src="https://images.unsplash.com/photo-1504805572947-34fad45aed93?auto=format&fit=crop&w=700&q=80" alt="Coding Example" style="width:100%;border-radius:10px;">
+        </div>
+        <div class="div3">
+          <h2>Side Bar</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.</p>
+        </div>
+      </div>
+
+      <div class="lorem">
+        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ads -->
+  <div class="add">
+    <p>ADVERTISEMENT</p>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCF11h9y8YbdSPx_EB6lb_HmtAaVex6SYgtw&s" alt="Ad1">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrQelibDYrBzbbwY6ytAz1FT2uhRKkgF6Ytw&s" alt="Ad2">
+    <p>FOLLOW US</p>
+    <i class="fa-brands fa-youtube"></i>
+    <i class="fa-brands fa-linkedin"></i>
+    <i class="fa-brands fa-square-facebook"></i>
+    <i class="fa-brands fa-instagram"></i>
+  </div>
+</div>
+
+<script>
+function highlight(){
+  const section=document.getElementById('main');
+  section.classList.add('highlight');
+  setTimeout(()=>section.classList.remove('highlight'),1000);
+}
+</script>
+</body>
+</html>
